@@ -60,3 +60,57 @@ export const deleteUser = async (
     next(error);
   }
 };
+
+export const updateUser = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const { id } = req.params;
+    const userId = Number(id);
+
+    const { name, email, password } = req.body;
+
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    const user = await prisma.user.update({
+      where: {
+        id: userId,
+      },
+      data: {
+        name,
+        email,
+        password: hashedPassword,
+      },
+    });
+
+    return handleResponse(res, 200, "User updated successfully", user);
+  } catch (error) {
+    next(error);
+  }
+};
+export const specificUser = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const { id } = req.params;
+    const userId = Number(id);
+
+    const user = await prisma.user.findUnique({
+      where: {
+        id: userId,
+      },
+    });
+
+    if (!user) {
+      throw new ApiError(404, "User not found");
+    }
+
+    return handleResponse(res, 200, "User fetched successfully", user);
+  } catch (error) {
+    next(error);
+  }
+};
