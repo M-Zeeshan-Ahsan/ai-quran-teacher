@@ -5,9 +5,11 @@ import {
   deleteUser,
   updateUser,
   specificUser,
+  getProfile,
 } from "../controllers/user.controller.js";
 import validate from "../middleware/validate.js";
 import { userSchema, userIdSchema } from "../schemas/user.schema.js";
+import verifyToken from "../middleware/auth.middleware.js";
 
 const router = Router();
 
@@ -20,5 +22,7 @@ router.put(
   validate(userSchema),
   updateUser,
 );
+router.get("/profile", verifyToken, getProfile);
 router.get("/:id", validate(userIdSchema, "params"), specificUser);
+
 export default router;
