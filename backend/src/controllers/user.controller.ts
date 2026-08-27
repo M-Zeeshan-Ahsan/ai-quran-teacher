@@ -3,6 +3,7 @@ import { Request, Response, NextFunction } from "express";
 import handleResponse from "../utils/response.js";
 import bcrypt from "bcrypt";
 import ApiError from "../utils/ApiError.js";
+
 export const createUser = async (
   req: Request,
   res: Response,

@@ -11,3 +11,9 @@ export const userSchema = Joi.object({
 export const userIdSchema = Joi.object({
   id: Joi.number().integer().positive().required(),
 });
+
+export const loginSchema = Joi.object({
+  email: Joi.string().email().required(),
+
+  password: Joi.string().required(),
+});
